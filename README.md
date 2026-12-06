@@ -3,7 +3,7 @@
 Stronghold Map is a Minecraft (Fabric) mod that turns finding the End portal stronghold into an exploration goal: Ender eyes no longer show the way, a map does.
 
 - Throwing an Ender eye does nothing (gamerule `stronghold_map:block_eye_throw`). Eyes still fill the portal frame.
-- Eight Waypoints around an empty map craft a **Stronghold Map**.
+- Eight Waypoints around an empty map craft a **Stronghold Map**. Its first use in the Overworld locates the nearest stronghold and turns it into a filled map with an Ender eye marker.
 - The wandering trader buys one Waypoint for an enchanted golden apple.
 - `/lootvalue audit` to inspect loot values.
 
@@ -23,6 +23,7 @@ No config file. Everything is a gamerule or datapack content.
 | Reference table, `max_chance`, `exponent`, point scale | `data/stronghold_map/loot_value_settings.json` (replaced as a whole, reread on `/reload`) |
 | Recipe | `data/stronghold_map/recipe/stronghold_map.json` |
 | Wandering trader offer | `data/stronghold_map/villager_trade/waypoint_for_enchanted_golden_apple.json` (needs a world reload) |
+| Strongholds the map can target | structure tag `stronghold_map:target_strongholds` |
 
 Chance per container: `max_chance × value^exponent` (defaults 0.5 and 2).
 

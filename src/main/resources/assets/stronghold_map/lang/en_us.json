@@ -6,5 +6,7 @@
   "item.stronghold_map.map_waypoint": "Waypoint",
   "item.stronghold_map.map_waypoint.tooltip": "Eight Waypoints around an empty map make the Stronghold Map",
   "item.stronghold_map.stronghold_map": "Stronghold Map",
-  "item.stronghold_map.stronghold_map.tooltip": "Use in the Overworld to locate the nearest stronghold"
+  "item.stronghold_map.stronghold_map.tooltip": "Use in the Overworld to locate the nearest stronghold",
+  "item.stronghold_map.stronghold_map.filled": "Stronghold Map",
+  "stronghold_map.map_finds_no_stronghold": "The map finds no stronghold here"
 }

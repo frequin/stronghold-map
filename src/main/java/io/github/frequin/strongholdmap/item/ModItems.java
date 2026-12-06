@@ -23,7 +23,7 @@ public final class ModItems {
 		new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
 
 	/** Unlocated Map. */
-	public static final Item STRONGHOLD_MAP = register("stronghold_map", TooltipItem::new,
+	public static final Item STRONGHOLD_MAP = register("stronghold_map", io.github.frequin.strongholdmap.map.StrongholdMapItem::new,
 		new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
 	private ModItems() {

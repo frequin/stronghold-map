@@ -23,6 +23,7 @@ public class StrongholdMap implements ModInitializer {
 		io.github.frequin.strongholdmap.eyethrow.EyeThrowBlocking.init();
 		ClientRequirement.register();
 		io.github.frequin.strongholdmap.item.ModItems.init();
+		io.github.frequin.strongholdmap.map.StrongholdMapLocation.registerDecorationType();
 		LOGGER.info("Stronghold Map loaded");
 		io.github.frequin.strongholdmap.lootvalue.LootValueService.init();
 	}

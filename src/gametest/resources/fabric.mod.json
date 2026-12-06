@@ -12,7 +12,8 @@
       "io.github.frequin.strongholdmap.gametest.ItemsGameTests",
       "io.github.frequin.strongholdmap.gametest.RecipeGameTests",
       "io.github.frequin.strongholdmap.gametest.LootValueGameTests",
-      "io.github.frequin.strongholdmap.gametest.WaypointTradeGameTests"
+      "io.github.frequin.strongholdmap.gametest.WaypointTradeGameTests",
+      "io.github.frequin.strongholdmap.gametest.StrongholdMapGameTests"
     ]
   },
   "depends": {

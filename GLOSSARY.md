@@ -9,8 +9,12 @@ Map that leads to the nearest End portal stronghold; the only reliable way to lo
 _Avoid_: treasure map, explorer map
 
 **Unlocated Map**:
-**Stronghold Map** just crafted, which does not point anywhere yet.
+**Stronghold Map** just crafted, which does not point anywhere yet. It locates itself on its first use in the Overworld.
 _Avoid_: empty map, blank map
+
+**Target Stronghold**:
+Structure the **Stronghold Map** can locate (tag `stronghold_map:target_strongholds`), always an Overworld portal stronghold.
+_Avoid_: target structure
 
 **Waypoint**:
 Item found in structure chests; eight Waypoints around an empty map craft the **Stronghold Map**, and the wandering trader takes one for an enchanted golden apple.

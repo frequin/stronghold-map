@@ -6,5 +6,7 @@
   "item.stronghold_map.map_waypoint": "Jalon",
   "item.stronghold_map.map_waypoint.tooltip": "Huit Jalons autour d'une carte vierge forment la Carte du fort",
   "item.stronghold_map.stronghold_map": "Carte du fort",
-  "item.stronghold_map.stronghold_map.tooltip": "Utiliser dans l'Overworld pour localiser le fort le plus proche"
+  "item.stronghold_map.stronghold_map.tooltip": "Utiliser dans l'Overworld pour localiser le fort le plus proche",
+  "item.stronghold_map.stronghold_map.filled": "Carte du fort",
+  "stronghold_map.map_finds_no_stronghold": "La carte ne trouve aucun fort ici"
 }
