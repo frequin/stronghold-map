@@ -24,6 +24,7 @@ public class StrongholdMap implements ModInitializer {
 		ClientRequirement.register();
 		io.github.frequin.strongholdmap.item.ModItems.init();
 		LOGGER.info("Stronghold Map loaded");
+		io.github.frequin.strongholdmap.lootvalue.LootValueService.init();
 	}
 
 }

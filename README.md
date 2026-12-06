@@ -4,8 +4,9 @@ Stronghold Map is a Minecraft (Fabric) mod that turns finding the End portal str
 
 - Throwing an Ender eye does nothing (gamerule `stronghold_map:block_eye_throw`). Eyes still fill the portal frame.
 - Eight Waypoints around an empty map craft a **Stronghold Map**.
+- `/lootvalue audit` to inspect loot values.
 
-Status: in development.
+Status: in development. Design decisions are recorded in [docs/adr](docs/adr).
 
 ## Requirements
 
@@ -18,7 +19,12 @@ No config file. Everything is a gamerule or datapack content.
 | What | Where |
 |---|---|
 | Block Ender eye throw (default `true`) | gamerule `stronghold_map:block_eye_throw` |
+| Reference table, `max_chance`, `exponent`, point scale | `data/stronghold_map/loot_value_settings.json` (replaced as a whole, reread on `/reload`) |
 | Recipe | `data/stronghold_map/recipe/stronghold_map.json` |
+
+Chance per container: `max_chance × value^exponent` (defaults 0.5 and 2).
+
+Commands (op level 2): `/lootvalue audit [namespace]` lists every table's points, computed and imposed values and chance.
 
 ## License
 

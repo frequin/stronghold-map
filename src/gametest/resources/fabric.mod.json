@@ -10,7 +10,8 @@
       "io.github.frequin.strongholdmap.gametest.EyeThrowGameTests",
       "io.github.frequin.strongholdmap.gametest.ClientRequirementGameTests",
       "io.github.frequin.strongholdmap.gametest.ItemsGameTests",
-      "io.github.frequin.strongholdmap.gametest.RecipeGameTests"
+      "io.github.frequin.strongholdmap.gametest.RecipeGameTests",
+      "io.github.frequin.strongholdmap.gametest.LootValueGameTests"
     ]
   },
   "depends": {
