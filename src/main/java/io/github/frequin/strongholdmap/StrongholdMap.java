@@ -6,6 +6,8 @@ import org.apache.logging.log4j.Logger;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 
+import io.github.frequin.strongholdmap.network.ClientRequirement;
+
 public class StrongholdMap implements ModInitializer {
 
 	public static final String MOD_ID = "stronghold_map";
@@ -18,6 +20,7 @@ public class StrongholdMap implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ClientRequirement.register();
 		LOGGER.info("Stronghold Map loaded");
 	}
 

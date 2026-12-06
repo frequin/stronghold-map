@@ -6,7 +6,8 @@
   "environment": "*",
   "entrypoints": {
     "fabric-gametest": [
-      "io.github.frequin.strongholdmap.gametest.SmokeGameTests"
+      "io.github.frequin.strongholdmap.gametest.SmokeGameTests",
+      "io.github.frequin.strongholdmap.gametest.ClientRequirementGameTests"
     ]
   },
   "depends": {
