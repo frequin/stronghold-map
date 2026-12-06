@@ -74,10 +74,11 @@ public final class LootValueService {
 		Map<String, Double> points = new HashMap<>();
 		tables.keySet().forEach(id -> points.put(id, expected.of(id)));
 
-		LootValues values = LootValues.compute(settings, points);
+		Map<String, Double> imposed = ImposedValues.read(readImposedFiles(server.getResourceManager()), LOGGER::warn);
+		LootValues values = LootValues.compute(settings, points, imposed);
 		current = values;
-		LOGGER.info("Rated {} loot tables; reference table {} = {} points",
-				values.size(), values.referenceTable(), String.format(java.util.Locale.ROOT, "%.2f", values.referencePoints()));
+		LOGGER.info("Rated {} loot tables ({} imposed values read); reference table {} = {} points",
+				values.size(), imposed.size(), values.referenceTable(), String.format(java.util.Locale.ROOT, "%.2f", values.referencePoints()));
 		values.warning().ifPresent(LOGGER::warn);
 	}
 
@@ -98,16 +99,35 @@ public final class LootValueService {
 		if (resource.isEmpty()) {
 			return Optional.empty();
 		}
-		try (Reader reader = resource.get().openAsReader()) {
+		try {
+			return Optional.of(readText(resource.get()));
+		} catch (IOException e) {
+			LOGGER.error("Could not read {}", SETTINGS_FILE, e);
+			return Optional.empty();
+		}
+	}
+
+	/** Contents of every {@code data/<ns>/loot_value/**.json}, by resource id. */
+	private static Map<String, String> readImposedFiles(ResourceManager resources) {
+		Map<String, String> files = new HashMap<>();
+		resources.listResources(ImposedValues.DIRECTORY, id -> id.getPath().endsWith(".json")).forEach((id, resource) -> {
+			try {
+				files.put(id.toString(), readText(resource));
+			} catch (IOException e) {
+				LOGGER.warn("Could not read imposed loot value file {}, ignored", id, e);
+			}
+		});
+		return files;
+	}
+
+	private static String readText(Resource resource) throws IOException {
+		try (Reader reader = resource.openAsReader()) {
 			StringBuilder text = new StringBuilder();
 			char[] buffer = new char[4096];
 			for (int n; (n = reader.read(buffer)) > 0; ) {
 				text.append(buffer, 0, n);
 			}
-			return Optional.of(text.toString());
-		} catch (IOException e) {
-			LOGGER.error("Could not read {}", SETTINGS_FILE, e);
-			return Optional.empty();
+			return text.toString();
 		}
 	}
 }

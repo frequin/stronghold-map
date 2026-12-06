@@ -28,6 +28,10 @@ _Avoid_: rarity, tier, difficulty
 **Loot Value** derived from the **Scale** when data is loaded.
 _Avoid_: automatic value, score
 
+**Imposed Value**:
+**Loot Value** set by a datapack file; it replaces the **Computed Value**.
+_Avoid_: forced value, override
+
 **Reference Table**:
 Loot table whose **Computed Value** is 1 by definition; every other table is measured against it.
 _Avoid_: benchmark table, maximum table

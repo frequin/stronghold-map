@@ -1,5 +1,7 @@
 package io.github.frequin.strongholdmap.lootvalue;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -11,7 +13,7 @@ import java.util.OptionalDouble;
 
 /**
  * Immutable snapshot of the Loot Values of every loot table, for one data load.
- * Effective value = imposed value if any (none read yet), else computed value.
+ * Effective value = imposed value if any, else computed value.
  */
 public final class LootValues {
 
@@ -37,13 +39,22 @@ public final class LootValues {
 
 	/** Computed value = {@code min(1, points / reference points)}; all 0 if the reference is missing or worth 0. */
 	public static LootValues compute(LootValueSettings settings, Map<String, Double> pointsByTable) {
+		return compute(settings, pointsByTable, Map.of());
+	}
+
+	/**
+	 * Same, with Imposed Values (by table id) replacing the computed value. An imposed value for a
+	 * table that does not exist is ignored.
+	 */
+	public static LootValues compute(LootValueSettings settings, Map<String, Double> pointsByTable, Map<String, Double> imposedByTable) {
 		Double reference = pointsByTable.get(settings.referenceTable());
 		boolean missing = reference == null;
 		double referencePoints = missing ? 0 : reference;
 		Map<String, Row> rows = new HashMap<>();
 		pointsByTable.forEach((table, points) -> {
 			double computed = referencePoints > 0 ? Math.min(1, points / referencePoints) : 0;
-			OptionalDouble imposed = OptionalDouble.empty();
+			Double imposedValue = imposedByTable.get(table);
+			OptionalDouble imposed = imposedValue == null ? OptionalDouble.empty() : OptionalDouble.of(imposedValue);
 			rows.put(table, new Row(table, points, computed, imposed, settings.chance(imposed.orElse(computed))));
 		});
 		return new LootValues(settings, rows, referencePoints, missing);
@@ -109,5 +120,21 @@ public final class LootValues {
 				? "reference table: " + settings.referenceTable() + " (missing, every computed value is 0)"
 				: String.format(Locale.ROOT, "reference table: %s (%.2f points)", settings.referenceTable(), referencePoints));
 		return lines;
+	}
+
+	/**
+	 * Files of {@code /lootvalue export [namespace]}: one {@code { "value": … }} per table, with its
+	 * computed value rounded to 2 decimals, by path {@code data/<ns>/loot_value/<path>.json}.
+	 */
+	public Map<String, String> export(Optional<String> namespace) {
+		Map<String, String> files = new HashMap<>();
+		rows(namespace).forEach(r -> {
+			int colon = r.table().indexOf(':');
+			String path = "data/" + r.table().substring(0, colon) + "/" + ImposedValues.DIRECTORY + "/"
+					+ r.table().substring(colon + 1) + ".json";
+			double rounded = BigDecimal.valueOf(r.computed()).setScale(2, RoundingMode.HALF_UP).doubleValue();
+			files.put(path, ImposedValues.json(rounded));
+		});
+		return files;
 	}
 }

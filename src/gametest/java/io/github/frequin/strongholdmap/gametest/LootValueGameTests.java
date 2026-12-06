@@ -71,7 +71,9 @@ public class LootValueGameTests {
 		helper.assertTrue(lines.getLast().startsWith("reference table: " + END_CITY + " (14.1"), "last line " + lines.getLast());
 		double previous = Double.MAX_VALUE;
 		for (String line : lines.subList(1, lines.size() - 1)) {
-			double value = Double.parseDouble(line.split(" ")[2]);
+			// effective value: imposed if any, else computed
+			String[] columns = line.split(" ");
+			double value = Double.parseDouble(columns[3].equals("-") ? columns[2] : columns[3]);
 			helper.assertTrue(value <= previous, "not sorted at " + line);
 			previous = value;
 		}
