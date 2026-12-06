@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:game_rules",
+  "rules": {
+    "stronghold_map:block_eye_throw": false
+  }
+}
