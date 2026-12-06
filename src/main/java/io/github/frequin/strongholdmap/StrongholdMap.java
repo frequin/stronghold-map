@@ -22,6 +22,7 @@ public class StrongholdMap implements ModInitializer {
 	public void onInitialize() {
 		io.github.frequin.strongholdmap.eyethrow.EyeThrowBlocking.init();
 		ClientRequirement.register();
+		io.github.frequin.strongholdmap.item.ModItems.init();
 		LOGGER.info("Stronghold Map loaded");
 	}
 

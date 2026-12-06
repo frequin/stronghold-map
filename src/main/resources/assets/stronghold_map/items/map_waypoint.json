@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "stronghold_map:item/map_waypoint"
+  }
+}

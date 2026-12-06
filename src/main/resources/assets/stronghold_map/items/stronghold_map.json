@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "stronghold_map:item/stronghold_map"
+  }
+}

@@ -8,7 +8,9 @@
     "fabric-gametest": [
       "io.github.frequin.strongholdmap.gametest.SmokeGameTests",
       "io.github.frequin.strongholdmap.gametest.EyeThrowGameTests",
-      "io.github.frequin.strongholdmap.gametest.ClientRequirementGameTests"
+      "io.github.frequin.strongholdmap.gametest.ClientRequirementGameTests",
+      "io.github.frequin.strongholdmap.gametest.ItemsGameTests",
+      "io.github.frequin.strongholdmap.gametest.RecipeGameTests"
     ]
   },
   "depends": {
