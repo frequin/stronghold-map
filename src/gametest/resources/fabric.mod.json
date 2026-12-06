@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "stronghold_map-gametest",
+  "version": "1.0.0",
+  "name": "Stronghold Map game tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.frequin.strongholdmap.gametest.SmokeGameTests"
+    ]
+  },
+  "depends": {
+    "stronghold_map": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

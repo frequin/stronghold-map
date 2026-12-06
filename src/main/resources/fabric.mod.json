@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "stronghold_map",
+  "version": "${version}",
+
+  "name": "Stronghold Map",
+  "description": "Ender eyes no longer show the way: gather eight Waypoints from rich loot chests to craft a map to the nearest stronghold.",
+  "authors": [
+    "Florent Requin"
+  ],
+  "contact": {
+    "homepage": "https://github.com/frequin/stronghold-map",
+    "sources": "https://github.com/frequin/stronghold-map",
+    "issues": "https://github.com/frequin/stronghold-map/issues"
+  },
+
+  "license": "MIT",
+
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.frequin.strongholdmap.StrongholdMap"
+    ],
+    "client": [
+      "io.github.frequin.strongholdmap.StrongholdMapClient"
+    ]
+  },
+  "mixins": [
+    "stronghold_map.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}"
+  }
+}
