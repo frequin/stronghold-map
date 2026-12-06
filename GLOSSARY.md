@@ -13,7 +13,7 @@ _Avoid_: treasure map, explorer map
 _Avoid_: empty map, blank map
 
 **Waypoint**:
-Item found in structure chests; eight Waypoints around an empty map craft the **Stronghold Map**.
+Item found in structure chests; eight Waypoints around an empty map craft the **Stronghold Map**, and the wandering trader takes one for an enchanted golden apple.
 _Avoid_: fragment, piece, map shard
 
 **Loot Value**:
