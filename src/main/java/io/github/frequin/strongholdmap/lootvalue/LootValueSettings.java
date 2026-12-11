@@ -24,13 +24,14 @@ public record LootValueSettings(
 		String referenceTable,
 		double maxChance,
 		double exponent,
+		double structureDivisor,
 		Map<String, Double> items,
 		double enchantWithLevelsPerLevel,
 		double enchantRandomly,
 		double enchantmentPerLevel) {
 
 	public static final LootValueSettings DEFAULTS = new LootValueSettings(
-			"minecraft:chests/end_city_treasure", 0.5, 2.0, defaultItems(), 0.15, 0.5, 1);
+			"minecraft:chests/end_city_treasure", 0.5, 2.0, 4.0, defaultItems(), 0.15, 0.5, 1);
 
 	public LootValueSettings {
 		items = Map.copyOf(items);
@@ -49,6 +50,7 @@ public record LootValueSettings(
 		String reference = root.has("reference_table") ? id(string(root.get("reference_table"), "reference_table"), "reference_table") : d.referenceTable;
 		double maxChance = number(root, "max_chance", d.maxChance, 0, 1);
 		double exponent = number(root, "exponent", d.exponent, 0.1, 10);
+		double structureDivisor = number(root, "structure_divisor", d.structureDivisor, 1, 1000);
 		Map<String, Double> items = d.items;
 		if (scale.has("items")) {
 			items = new LinkedHashMap<>();
@@ -61,7 +63,7 @@ public record LootValueSettings(
 		double perLevel = number(scale, "enchant_with_levels_per_level", d.enchantWithLevelsPerLevel, 0, Double.MAX_VALUE);
 		double randomly = number(scale, "enchant_randomly", d.enchantRandomly, 0, Double.MAX_VALUE);
 		double perEnchantmentLevel = number(scale, "enchantment_per_level", d.enchantmentPerLevel, 0, Double.MAX_VALUE);
-		return new LootValueSettings(reference, maxChance, exponent, items, perLevel, randomly, perEnchantmentLevel);
+		return new LootValueSettings(reference, maxChance, exponent, structureDivisor, items, perLevel, randomly, perEnchantmentLevel);
 	}
 
 	/**
@@ -107,6 +109,15 @@ public record LootValueSettings(
 	/** Chance that a container whose table has this Loot Value receives a Waypoint. */
 	public double chance(double value) {
 		return maxChance * Math.pow(value, exponent);
+	}
+
+	/**
+	 * Same, for a container of a structure instance where {@code waypointsInStructure} Waypoints were already placed:
+	 * each one divides the chance by {@code structureDivisor}, so that structures with many containers do not hand out
+	 * many Waypoints.
+	 */
+	public double chance(double value, int waypointsInStructure) {
+		return chance(value) / Math.pow(structureDivisor, waypointsInStructure);
 	}
 
 	// ---- JSON helpers ----

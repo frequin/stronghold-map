@@ -79,6 +79,11 @@ public final class LootValues {
 		return settings.chance(effectiveValue(table));
 	}
 
+	/** Same, in a structure instance that already holds {@code waypointsInStructure} Waypoints. */
+	public double chance(String table, int waypointsInStructure) {
+		return settings.chance(effectiveValue(table), waypointsInStructure);
+	}
+
 	public String referenceTable() {
 		return settings.referenceTable();
 	}

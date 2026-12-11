@@ -2,6 +2,7 @@ package io.github.frequin.strongholdmap.waypoint;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.function.Supplier;
 
@@ -18,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 import io.github.frequin.strongholdmap.Seam;
@@ -55,6 +57,27 @@ public final class WaypointPlacement {
 
 	private static final Seam<ExcludedStructureCheck> EXCLUDED_STRUCTURE_CHECK = new Seam<>(IN_EXCLUDED_STRUCTURE_PIECE);
 
+	/** Identifies the structure instance that has a piece at a position, if any. */
+	@FunctionalInterface
+	public interface StructureInstanceLookup {
+		Optional<String> instanceAt(ServerLevel level, BlockPos pos);
+	}
+
+	/**
+	 * The first structure instance with a piece at this position, as {@code dimension/structure/startChunkX,startChunkZ}.
+	 * Overlapping structures are rare; counting the Waypoint in one of them is enough.
+	 */
+	public static final StructureInstanceLookup STRUCTURE_INSTANCE_AT = (level, pos) -> {
+		StructureStart start = level.structureManager().getStructureWithPieceAt(pos, structure -> true);
+		if (!start.isValid()) {
+			return Optional.empty();
+		}
+		return level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getResourceKey(start.getStructure())
+			.map(key -> level.dimension().identifier() + "/" + key.identifier() + "/" + start.getChunkPos().x() + "," + start.getChunkPos().z());
+	};
+
+	private static final Seam<StructureInstanceLookup> STRUCTURE_INSTANCE = new Seam<>(STRUCTURE_INSTANCE_AT);
+
 	private WaypointPlacement() {
 	}
 
@@ -64,6 +87,14 @@ public final class WaypointPlacement {
 	 */
 	public static <T> T withExcludedStructureCheck(ExcludedStructureCheck replacement, Supplier<T> action) {
 		return EXCLUDED_STRUCTURE_CHECK.with(replacement, action);
+	}
+
+	/**
+	 * Replaces the structure instance lookup for the duration of {@code action}. Test seam: the gametest world has no
+	 * structures.
+	 */
+	public static <T> T withStructureInstanceLookup(StructureInstanceLookup replacement, Supplier<T> action) {
+		return STRUCTURE_INSTANCE.with(replacement, action);
 	}
 
 	/** Block container that just generated its vanilla loot from {@code table}. */
@@ -83,9 +114,19 @@ public final class WaypointPlacement {
 	private static void afterLootGenerated(Container container, ServerLevel level, BlockPos pos, ResourceKey<LootTable> table) {
 		// Value 0 in the End and in excluded structures: the End is only reachable after using the map, and a Waypoint inside the stronghold is useless.
 		boolean zeroValue = level.dimension() == Level.END || EXCLUDED_STRUCTURE_CHECK.get().isExcluded(level, pos);
-		double chance = zeroValue ? 0 : LootValueService.current().chance(table.identifier().toString());
-		WaypointDraw.slot(chance, () -> emptySlots(container), level.getRandom()::nextLong)
-			.ifPresent(slot -> container.setItem(slot, new ItemStack(ModItems.MAP_WAYPOINT)));
+		if (zeroValue) {
+			return;
+		}
+		// Each Waypoint already placed in the same structure instance lowers the chance: a structure with many containers
+		// (ancient city) would otherwise hand out several Waypoints.
+		Optional<String> instance = STRUCTURE_INSTANCE.get().instanceAt(level, pos);
+		StructureWaypoints placed = level.getServer().overworld().getDataStorage().computeIfAbsent(StructureWaypoints.TYPE);
+		int alreadyPlaced = instance.map(placed::count).orElse(0);
+		double chance = LootValueService.current().chance(table.identifier().toString(), alreadyPlaced);
+		WaypointDraw.slot(chance, () -> emptySlots(container), level.getRandom()::nextLong).ifPresent(slot -> {
+			container.setItem(slot, new ItemStack(ModItems.MAP_WAYPOINT));
+			instance.ifPresent(placed::increment);
+		});
 	}
 
 	/**

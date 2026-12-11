@@ -2,6 +2,7 @@ package io.github.frequin.strongholdmap.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
@@ -42,6 +43,7 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 import io.github.frequin.strongholdmap.item.ModItems;
+import io.github.frequin.strongholdmap.waypoint.StructureWaypoints;
 import io.github.frequin.strongholdmap.waypoint.WaypointPlacement;
 
 /** Waypoints in containers: draw, placement, excluded containers and places. */
@@ -106,6 +108,32 @@ public class WaypointContainerGameTests {
 
 		helper.assertTrue(waypoints == 0, "Waypoints in 200 chests of an excluded structure: " + waypoints);
 		helper.assertTrue(!checked.isEmpty() && checked.stream().allMatch(chest::equals), "checked " + checked.stream().distinct().toList() + ", chest at " + chest);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void eachWaypointInAStructureInstanceDividesTheChanceOfItsOtherChests(GameTestHelper helper) {
+		String instance = "test/" + helper.absolutePos(BlockPos.ZERO).toShortString();
+
+		int waypoints = WaypointPlacement.withStructureInstanceLookup((level, pos) -> Optional.of(instance),
+				() -> chestsPlacedByCommand(helper, REFERENCE, 200));
+
+		// Chances 1/2, 1/8, 1/32, 1/128…: about 4 Waypoints in 200 chests, against about 100 without structure.
+		helper.assertTrue(waypoints >= 2 && waypoints <= 9, "Waypoints in 200 reference chests of one structure: " + waypoints);
+		int saved = helper.getLevel().getServer().overworld().getDataStorage().computeIfAbsent(StructureWaypoints.TYPE).count(instance);
+		helper.assertTrue(saved == waypoints, "saved count " + saved + ", placed " + waypoints);
+		helper.succeed();
+	}
+
+	@GameTest
+	public void chestsOfDifferentStructureInstancesKeepTheirFullChance(GameTestHelper helper) {
+		String prefix = "test/" + helper.absolutePos(BlockPos.ZERO).toShortString() + "/";
+		int[] next = {0};
+
+		int waypoints = WaypointPlacement.withStructureInstanceLookup((level, pos) -> Optional.of(prefix + next[0]++),
+				() -> chestsPlacedByCommand(helper, REFERENCE, 1000));
+
+		helper.assertTrue(waypoints > 400 && waypoints < 600, "Waypoints in 1000 reference chests of 1000 structures: " + waypoints);
 		helper.succeed();
 	}
 

@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 class LootValuesTest {
 
-	private static final LootValueSettings SETTINGS = new LootValueSettings("test:ref", 0.5, 2, Map.of(), 0.15, 0.5, 1);
+	private static final LootValueSettings SETTINGS = new LootValueSettings("test:ref", 0.5, 2, 4, Map.of(), 0.15, 0.5, 1);
 
 	@Test
 	void computedValueIsPointsOverReferencePointsCappedAtOne() {

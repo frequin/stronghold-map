@@ -2,6 +2,7 @@
   "reference_table": "minecraft:chests/end_city_treasure",
   "max_chance": 0.5,
   "exponent": 2.0,
+  "structure_divisor": 4.0,
   "scale": {
     "items": {
       "minecraft:diamond": 1,

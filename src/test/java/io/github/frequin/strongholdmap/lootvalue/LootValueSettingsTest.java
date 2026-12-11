@@ -31,6 +31,7 @@ class LootValueSettingsTest {
 		assertEquals("minecraft:chests/end_city_treasure", settings.referenceTable());
 		assertEquals(0.5, settings.maxChance());
 		assertEquals(2.0, settings.exponent());
+		assertEquals(4.0, settings.structureDivisor());
 		assertEquals(33, settings.items().size());
 		assertEquals(144.0, settings.items().get("minecraft:netherite_block"));
 		assertEquals(0.15, settings.enchantWithLevelsPerLevel());
@@ -41,11 +42,11 @@ class LootValueSettingsTest {
 	@Test
 	void readsAFullFile() {
 		LootValueSettings settings = parse("""
-				{ "reference_table": "test:chests/rich", "max_chance": 0.25, "exponent": 1.5,
+				{ "reference_table": "test:chests/rich", "max_chance": 0.25, "exponent": 1.5, "structure_divisor": 3,
 				  "scale": { "items": { "minecraft:emerald": 0.5, "#c:gems": 2 },
 				             "enchant_with_levels_per_level": 0.1, "enchant_randomly": 1, "enchantment_per_level": 2 } }""");
 
-		assertEquals(new LootValueSettings("test:chests/rich", 0.25, 1.5,
+		assertEquals(new LootValueSettings("test:chests/rich", 0.25, 1.5, 3,
 				Map.of("minecraft:emerald", 0.5, "#c:gems", 2.0), 0.1, 1, 2), settings);
 	}
 
@@ -65,6 +66,8 @@ class LootValueSettingsTest {
 				"{ \"max_chance\": -0.1 }",
 				"{ \"exponent\": 0.05 }",
 				"{ \"exponent\": 11 }",
+				"{ \"structure_divisor\": 0.5 }",
+				"{ \"structure_divisor\": 1001 }",
 				"{ \"scale\": { \"items\": { \"minecraft:diamond\": -1 } } }",
 				"{ \"scale\": { \"enchant_randomly\": -1 } }",
 				"{ \"scale\": { \"enchant_with_levels_per_level\": -1 } }",
@@ -87,7 +90,7 @@ class LootValueSettingsTest {
 
 	@Test
 	void resolvesTheScaleWithTagsAndExplicitItemsWinning() {
-		LootValueSettings settings = new LootValueSettings("test:ref", 0.5, 2,
+		LootValueSettings settings = new LootValueSettings("test:ref", 0.5, 2, 4,
 				Map.of("#c:gems", 3.0, "#c:shiny", 5.0, "minecraft:emerald", 1.0), 0.15, 0.5, 1);
 		Map<String, List<String>> tags = Map.of(
 				"c:gems", List.of("minecraft:emerald", "minecraft:diamond", "minecraft:amethyst_shard"),
@@ -100,6 +103,22 @@ class LootValueSettingsTest {
 		assertEquals(3.0, scale.pointsOf("minecraft:amethyst_shard"));
 		assertEquals(0.0, scale.pointsOf("minecraft:dirt"));
 		assertEquals(0.15, scale.enchantWithLevelsPerLevel());
+	}
+
+	@Test
+	void eachWaypointAlreadyInTheStructureDividesTheChance() {
+		LootValueSettings settings = parse("{ \"max_chance\": 0.5, \"exponent\": 1, \"structure_divisor\": 4 }");
+
+		assertEquals(0.4, settings.chance(0.8, 0), 1e-12);
+		assertEquals(0.1, settings.chance(0.8, 1), 1e-12);
+		assertEquals(0.025, settings.chance(0.8, 2), 1e-12);
+	}
+
+	@Test
+	void aDivisorOfOneKeepsTheChance() {
+		LootValueSettings settings = parse("{ \"structure_divisor\": 1 }");
+
+		assertEquals(settings.chance(0.6), settings.chance(0.6, 5), 1e-12);
 	}
 
 	@Test
