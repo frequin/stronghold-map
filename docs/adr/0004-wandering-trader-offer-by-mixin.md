@@ -1,0 +1,3 @@
+# The wandering trader offer is added by mixin, built without experience
+
+The Waypoint offer is defined in a `villager_trade` datapack file that no vanilla `trade_set` mentions, and a mixin at the end of `WanderingTrader.updateTrades` appends it to every wandering trader. Fabric API has had no trade hook since 26.1, and adding the definition to a trader pool would only make the offer likely. Every public `MerchantOffer` constructor sets `rewardExp` to true, and the wandering trader then gives experience, so the offer is built through the private constructor (mixin invoker) with `rewardExp = false`. This mixin is the part most likely to break on game updates.

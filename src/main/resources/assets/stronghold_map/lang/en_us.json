@@ -1,1 +1,12 @@
-{}
+{
+  "gamerule.stronghold_map.block_eye_throw": "Block Eye of Ender throwing",
+  "gamerule.stronghold_map.block_eye_throw.description": "Throwing an Eye of Ender in the air does nothing; a Stronghold Map is needed. Placing it in a portal frame still works.",
+  "stronghold_map.eye_throw_blocked": "The Eye of Ender no longer shows the way: you need a Stronghold Map",
+  "stronghold_map.disconnect.client_required": "This server requires the Stronghold Map mod on your client. Install Stronghold Map to join.",
+  "item.stronghold_map.map_waypoint": "Waypoint",
+  "item.stronghold_map.map_waypoint.tooltip": "Eight Waypoints around an empty map make the Stronghold Map",
+  "item.stronghold_map.stronghold_map": "Stronghold Map",
+  "item.stronghold_map.stronghold_map.tooltip": "Use in the Overworld to locate the nearest stronghold",
+  "item.stronghold_map.stronghold_map.filled": "Stronghold Map",
+  "stronghold_map.map_finds_no_stronghold": "The map finds no stronghold here"
+}

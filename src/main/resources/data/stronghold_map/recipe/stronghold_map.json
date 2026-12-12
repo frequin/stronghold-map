@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "J": "stronghold_map:map_waypoint",
+    "C": "minecraft:map"
+  },
+  "pattern": [
+    "JJJ",
+    "JCJ",
+    "JJJ"
+  ],
+  "result": {
+    "id": "stronghold_map:stronghold_map"
+  }
+}

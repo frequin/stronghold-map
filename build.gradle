@@ -121,3 +121,8 @@ fabricApi {
 		eula = true
 	}
 }
+
+// Class tweaker (access widener): private loot fields read by the Valeur de butin calculation.
+loom {
+	accessWidenerPath = file("src/main/resources/stronghold_map.classtweaker")
+}

@@ -25,6 +25,7 @@
       "io.github.frequin.strongholdmap.StrongholdMapClient"
     ]
   },
+  "accessWidener": "stronghold_map.classtweaker",
   "mixins": [
     "stronghold_map.mixins.json"
   ],

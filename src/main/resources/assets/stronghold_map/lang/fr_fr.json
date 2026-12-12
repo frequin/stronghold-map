@@ -1,1 +1,12 @@
-{}
+{
+  "gamerule.stronghold_map.block_eye_throw": "Bloquer le lancer des yeux de l'Ender",
+  "gamerule.stronghold_map.block_eye_throw.description": "Lancer un œil de l'Ender en l'air ne fait rien ; il faut une Carte du fort. Le placement dans un cadre de portail reste possible.",
+  "stronghold_map.eye_throw_blocked": "L'œil de l'Ender ne montre plus le chemin : il faut une Carte du fort",
+  "stronghold_map.disconnect.client_required": "Ce serveur demande le mod Stronghold Map sur votre client. Installez Stronghold Map pour vous connecter.",
+  "item.stronghold_map.map_waypoint": "Jalon",
+  "item.stronghold_map.map_waypoint.tooltip": "Huit Jalons autour d'une carte vierge forment la Carte du fort",
+  "item.stronghold_map.stronghold_map": "Carte du fort",
+  "item.stronghold_map.stronghold_map.tooltip": "Utiliser dans l'Overworld pour localiser le fort le plus proche",
+  "item.stronghold_map.stronghold_map.filled": "Carte du fort",
+  "stronghold_map.map_finds_no_stronghold": "La carte ne trouve aucun fort ici"
+}
