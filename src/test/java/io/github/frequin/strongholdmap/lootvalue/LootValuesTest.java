@@ -114,7 +114,9 @@ class LootValuesTest {
 			asResources.put(parts[1] + ":" + parts[2], json);
 		});
 
-		Map<String, Double> read = ImposedValues.read(asResources, warning -> {
+		Map<String, Double> read = ImposedValues.read(asResources, conditions -> {
+			throw new AssertionError("exported files have no load conditions");
+		}, warning -> {
 			throw new AssertionError(warning);
 		});
 

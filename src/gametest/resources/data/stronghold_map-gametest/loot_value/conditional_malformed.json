@@ -1,0 +1,4 @@
+{
+  "fabric:load_conditions": { "condition": "stronghold_map-gametest:no_such_condition" },
+  "value": 0.5
+}

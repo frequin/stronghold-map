@@ -52,6 +52,24 @@ public class ImposedValueGameTests {
 	}
 
 	@GameTest
+	public void anImposedValueIsReadOnlyWhenItsFabricLoadConditionsAreMet(GameTestHelper helper) {
+		LootValues.Row loaded = LootValueService.current().row("stronghold_map-gametest:conditional_mod_loaded").orElseThrow();
+		LootValues.Row absent = LootValueService.current().row("stronghold_map-gametest:conditional_mod_absent").orElseThrow();
+
+		helper.assertTrue(loaded.imposed().isPresent() && loaded.imposed().getAsDouble() == 0.5, "mod loaded " + loaded.imposed());
+		helper.assertTrue(absent.imposed().isEmpty(), "mod absent " + absent.imposed());
+		helper.succeed();
+	}
+
+	@GameTest
+	public void anImposedValueWithAMalformedLoadConditionIsIgnored(GameTestHelper helper) {
+		LootValues.Row malformed = LootValueService.current().row("stronghold_map-gametest:conditional_malformed").orElseThrow();
+
+		helper.assertTrue(malformed.imposed().isEmpty(), "malformed " + malformed.imposed());
+		helper.succeed();
+	}
+
+	@GameTest
 	public void exportWritesOneValidDatapackFilePerTableOfTheNamespace(GameTestHelper helper) throws CommandSyntaxException, IOException {
 		MinecraftServer server = helper.getLevel().getServer();
 		Path root = server.getWorldPath(LevelResource.ROOT).resolve("stronghold_map/loot_value_export");

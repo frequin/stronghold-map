@@ -8,15 +8,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import com.mojang.serialization.JsonOps;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -74,12 +82,26 @@ public final class LootValueService {
 		Map<String, Double> points = new HashMap<>();
 		tables.keySet().forEach(id -> points.put(id, expected.of(id)));
 
-		Map<String, Double> imposed = ImposedValues.read(readImposedFiles(server.getResourceManager()), LOGGER::warn);
+		Map<String, Double> imposed = ImposedValues.read(readImposedFiles(server.getResourceManager()),
+				loadConditions(server.registryAccess()), LOGGER::warn);
 		LootValues values = LootValues.compute(settings, points, imposed);
 		current = values;
 		LOGGER.info("Rated {} loot tables ({} imposed values read); reference table {} = {} points",
 				values.size(), imposed.size(), values.referenceTable(), String.format(java.util.Locale.ROOT, "%.2f", values.referencePoints()));
 		values.warning().ifPresent(LOGGER::warn);
+	}
+
+	/** Fabric load conditions, evaluated against the server's registries like a standard data loader. */
+	private static ImposedValues.LoadConditions loadConditions(HolderLookup.Provider registries) {
+		RegistryOps.RegistryInfoLookup lookup = new RegistryOps.RegistryInfoLookup() {
+			@Override
+			public <T> Optional<HolderGetter<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+				return registries.lookup(key).map(registry -> registry); // RegistryLookup<T> is a HolderGetter<T>
+			}
+		};
+		return conditions -> ResourceCondition.CONDITION_CODEC.parse(JsonOps.INSTANCE, conditions)
+				.getOrThrow(IllegalArgumentException::new)
+				.test(lookup);
 	}
 
 	private static List<String> itemTag(String tag) {
