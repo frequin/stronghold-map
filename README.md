@@ -22,7 +22,7 @@ No config file. Everything is a gamerule or datapack content.
 |---|---|
 | Block Ender eye throw (default `true`) | gamerule `stronghold_map:block_eye_throw` |
 | Reference table, `max_chance`, `exponent`, `structure_divisor`, point scale | `data/stronghold_map/loot_value_settings.json` (replaced as a whole, reread on `/reload`) |
-| Imposed loot value of table `<ns>:<path>` | `data/<ns>/loot_value/<path>.json`, `{ "value": 0.5 }` |
+| Imposed loot value of table `<ns>:<path>` | `data/<ns>/loot_value/<path>.json`, `{ "value": 0.5 }`; honours `fabric:load_conditions` |
 | Recipe | `data/stronghold_map/recipe/stronghold_map.json` |
 | Wandering trader offer | `data/stronghold_map/villager_trade/waypoint_for_enchanted_golden_apple.json` (needs a world reload) |
 | Strongholds the map can target | structure tag `stronghold_map:target_strongholds` |
